@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cricket Scorer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+  font-family: Arial;
+  background: #111;
+  color: white;
+  text-align: center;
+}
+button {
+  width: 30%;
+  padding: 15px;
+  margin: 5px;
+  font-size: 18px;
+  border-radius: 8px;
+}
+</style>
+</head>
+
+<body>
+
+<h2 id="team">Team A</h2>
+<h1 id="score">0 / 0</h1>
+<h3 id="over">Overs: 0.0</h3>
+<p id="strike"></p>
+
+<button onclick="run(0)">0</button>
+<button onclick="run(1)">1</button>
+<button onclick="run(2)">2</button>
+
+<button onclick="run(3)">3</button>
+<button onclick="run(4)">4</button>
+<button onclick="run(6)">6</button>
+
+<button onclick="wicket()">Wicket</button>
+<button onclick="extra()">Wide</button>
+<button onclick="extra()">No Ball</button>
+
+<script>
+let runs=0,wk=0,balls=0;
+let striker="Player 1", non="Player 2";
+
+function run(r){
+ runs += r;
+ balls++;
+ if(r % 2 == 1) swap();
+ update();
+}
+
+function wicket(){
+ wk++;
+ balls++;
+ striker = "New Player";
+ update();
+}
+
+function extra(){
+ runs++;
+ update();
+}
+
+function swap(){
+ let t=striker; striker=non; non=t;
+}
+
+function update(){
+ document.getElementById("score").innerHTML = runs + " / " + wk;
+ document.getElementById("over").innerHTML = "Overs: " + Math.floor(balls/6) + "." + (balls % 6);
+ document.getElementById("strike").innerHTML = "Striker: " + striker + " | Non-Striker: " + non;
+}
+update();
+</script>
+
+</body>
+</html>
